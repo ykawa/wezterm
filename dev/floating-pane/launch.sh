@@ -10,8 +10,13 @@ if [[ ! -x "$repo_dir/target/debug/wezterm-gui" ]]; then
   exit 1
 fi
 
+# Run the given command, or the default shell when there is none.
+if (($#)); then
+  set -- -- "$@"
+fi
+
 exec "$repo_dir/target/debug/wezterm-gui" \
   --config-file "$demo_dir/wezterm.lua" \
   start --always-new-process --no-auto-connect \
   --class org.wezfurlong.wezterm.floating-dev \
-  -- helix --config "$demo_dir/helix.toml" "$@"
+  --cwd "$PWD" "$@"

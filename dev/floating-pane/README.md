@@ -11,16 +11,17 @@ The original implementation belongs to Eric Nelson (e82eric).
 git submodule update --init --recursive
 cargo build -p wezterm -p wezterm-gui -j 8
 cargo test -p mux tab::test -- --test-threads=1
-./dev/floating-pane/launch.sh README.md
+./dev/floating-pane/launch.sh
 ```
 
 The launcher starts a separate GUI process with a dedicated configuration and
 puts this build's CLI first on PATH. Existing system binaries and user settings
-are not replaced. Run the launcher from the project directory you want to edit.
+are not replaced. The launcher opens your default shell in the current directory;
+pass a command to run that instead, such as `launch.sh less README.md`.
 
-In Helix, press **Space**, **,**, **g** to open lazygit as a floating pane.
-Press **q** in lazygit to close it. **Ctrl+Shift+P** hides or shows the floating
-pane; **Ctrl+Shift+G** opens another lazygit pane from any terminal pane.
+Press **Ctrl+Shift+G** to open lazygit as a floating pane from any terminal pane,
+and **q** in lazygit to close it. **Ctrl+Shift+P** hides or shows the floating
+pane.
 
 **Ctrl+Alt+Shift+arrow** resizes the active floating pane by five cells:
 Left/Up shrink its width/height, and Right/Down expand them. Each floating
@@ -63,7 +64,9 @@ the added messages and changed pane-tree format.
 - `cargo test -p mux tab::test -- --test-threads=1`: 3 passed.
 - `smoke.py`, running inside a separate development GUI: passed CLI spawning,
   closing non-active/active/last floating panes, lazygit terminal output and
-  exit, and the actual Helix Space-comma-g binding followed by return to Helix.
+  exit, and spawning lazygit from full-screen `less` followed by return to `less`
+  (the `less` step was run on X11 under Xvfb). It needs `lazygit` and `less`, but
+  no text editor.
 
 To repeat the GUI integration check from the repository root:
 

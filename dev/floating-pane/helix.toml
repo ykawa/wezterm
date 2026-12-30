@@ -1,2 +1,0 @@
-[keys.normal.space.","]
-g = ":sh wezterm cli spawn --floating-pane --cwd . -- lazygit"
