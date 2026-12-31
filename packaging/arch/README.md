@@ -2,7 +2,7 @@
 
 `wezterm-floating` packages the floating-pane fork as a replacement for stock
 WezTerm. The PKGBUILD pins the application source to commit
-`4eeaf63bebd0c5f15818b8e9088cf4b1e8d7d3df`.
+`6670d5297b1987e7767a6cf0541d9fa79858aa66`.
 
 ## Install on another PC
 
@@ -12,7 +12,7 @@ GitHub Release into the same directory, then run:
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
-sudo pacman -U ./wezterm-floating-20261103.7.g4eeaf63be-1-x86_64.pkg.tar.zst
+sudo pacman -U ./wezterm-floating-20261231.1.g6670d5297-1-x86_64.pkg.tar.zst
 ```
 
 Accept replacement of an existing WezTerm package. This package provides
